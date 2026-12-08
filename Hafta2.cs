@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
- namespace AkilliEvSistemi
+namespace AkilliEvSistemi.Hafta2
 {
     public interface IAyarlanabilir
     {
@@ -19,7 +19,7 @@ using System.Linq;
         {
             Kimlik = kimlik;
             Ad = ad;
-            AcikMi = false; // Tüm yeni cihazlar kapalı başlar.
+            AcikMi = false;
         }
 
         public void Ac()
@@ -53,7 +53,7 @@ using System.Linq;
 
         public Lamba(int kimlik, string ad) : base(kimlik, ad)
         {
-            Parlaklik = 50; // Başlangıç değeri %50
+            Parlaklik = 50;
         }
 
         public void Ayarla(int deger)
@@ -81,7 +81,7 @@ using System.Linq;
 
         public Klima(int kimlik, string ad) : base(kimlik, ad)
         {
-            HedefSicaklik = 24; // Başlangıç değeri 24°C
+            HedefSicaklik = 24;
         }
 
         public void Ayarla(int deger)
@@ -116,9 +116,9 @@ using System.Linq;
         }
     }
 
-    internal class Program
+    public class Hafta2Program
     {
-        static void Main(string[] args)
+        public static void Calistir()
         {
             List<Cihaz> cihazlar = new List<Cihaz>
             {
