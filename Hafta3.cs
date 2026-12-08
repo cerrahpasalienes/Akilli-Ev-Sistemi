@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace AkilliEvSistemi.Hafta3
 {
-    // 1. Bildirim Arayüzü ve Konsol Implementasyonu
     public interface IBildirimServisi
     {
         void BildirimGonder(string mesaj);
@@ -18,7 +17,6 @@ namespace AkilliEvSistemi.Hafta3
         }
     }
 
-    // 2. Ayarlanabilir Cihazlar Arayüzü
     public interface IAyarlanabilir
     {
         string AyarAraligi { get; }
@@ -27,7 +25,6 @@ namespace AkilliEvSistemi.Hafta3
         string AyarOzetiGetir();
     }
 
-    // 3. Temel Soyut Cihaz Sınıfı (Yalnızca kendi durumunu yönetir)
     public abstract class Cihaz
     {
         public int Kimlik { get; private set; }
@@ -38,7 +35,7 @@ namespace AkilliEvSistemi.Hafta3
         {
             Kimlik = kimlik;
             Ad = ad;
-            AcikMi = false; // Tüm yeni cihazlar kapalı başlar.
+            AcikMi = false;
         }
 
         public bool Ac()
@@ -62,7 +59,6 @@ namespace AkilliEvSistemi.Hafta3
         public abstract void BilgileriGoster();
     }
 
-    // 4. Alt Cihaz Sınıfları (Bildirim servisinden tamamen bağımsız)
     public class Lamba : Cihaz, IAyarlanabilir
     {
         public int Parlaklik { get; private set; }
@@ -71,7 +67,7 @@ namespace AkilliEvSistemi.Hafta3
 
         public Lamba(int kimlik, string ad) : base(kimlik, ad)
         {
-            Parlaklik = 50; // Varsayılan %50
+            Parlaklik = 50;
         }
 
         public bool Ayarla(int deger)
@@ -100,7 +96,7 @@ namespace AkilliEvSistemi.Hafta3
 
         public Klima(int kimlik, string ad) : base(kimlik, ad)
         {
-            HedefSicaklik = 24; // Varsayılan 24°C
+            HedefSicaklik = 24;
         }
 
         public bool Ayarla(int deger)
@@ -134,7 +130,6 @@ namespace AkilliEvSistemi.Hafta3
         }
     }
 
-    // 5. Cihaz Yöneticisi (İş kuralları + Constructor Injection ile Bildirim)
     public class CihazYoneticisi
     {
         private readonly List<Cihaz> _cihazlar;
@@ -256,7 +251,6 @@ namespace AkilliEvSistemi.Hafta3
         }
     }
 
-    // 6. Program (Yalnızca menü ve kullanıcı giriş/çıkış akışı)
     internal class Program
     {
         static void Main(string[] args)
@@ -264,7 +258,6 @@ namespace AkilliEvSistemi.Hafta3
             IBildirimServisi bildirimServisi = new KonsolBildirimServisi();
             CihazYoneticisi yonetici = new CihazYoneticisi(bildirimServisi);
 
-            // Başlangıç cihazları
             yonetici.CihazEkle(new Lamba(1, "Salon Lambası"), bildirimGonder: false);
             yonetici.CihazEkle(new Klima(2, "Oturma Odası Kliması"), bildirimGonder: false);
             yonetici.CihazEkle(new GuvenlikSistemi(3, "Giriş Kapısı Alarmı"), bildirimGonder: false);
