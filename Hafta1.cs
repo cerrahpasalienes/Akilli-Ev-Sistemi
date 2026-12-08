@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace AkilliEvSistemi
+namespace AkilliEvSistemi.Hafta1
 {
     public enum CihazTuru
     {
@@ -23,7 +23,7 @@ namespace AkilliEvSistemi
             Kimlik = kimlik;
             Ad = ad;
             Tur = tur;
-            AcikMi = false; // Yeni oluşturulan cihaz başlangıçta kapalı olur.
+            AcikMi = false;
         }
 
         public void Ac()
@@ -55,9 +55,9 @@ namespace AkilliEvSistemi
         }
     }
 
-    internal class Program
+    public class Hafta1Program
     {
-        static void Main(string[] args)
+        public static void Calistir()
         {
             List<Cihaz> cihazlar = new List<Cihaz>
             {
